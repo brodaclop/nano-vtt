@@ -9,40 +9,39 @@
     <link href="https://fonts.googleapis.com/css2?family=Contrail+One&amp;display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Finlandica:ital,wght@0,400..700;1,400..700&amp;display=swap"
         rel="stylesheet">
-    <script type="importmap">
-        {
-            "imports": {
-                "/script/mapgen/mapgen": "/script/mapgen/mapgen.js",
-                "/script/mapgen/assets": "/script/mapgen/assets.js",
-                "/script/mapgen/colours": "/script/mapgen/colours.js",
-                "/script/mapgen/perlin": "/script/mapgen/perlin.js",
-                "/script/controls/mouse": "/script/controls/mouse.js",
-                "/script/controls/keys": "/script/controls/keys.js",
-                "/script/controls/menu": "/script/controls/menu.js",
-                "/script/utils/converters": "/script/utils/converters.js",
-                "/script/utils/point": "/script/utils/point.js",
-                "/script/utils/random": "/script/utils/random.js",
-                "/script/utils/interpolation": "/script/utils/interpolation.js",
-                "/script/utils/headers": "/script/utils/headers.js",
-                "/script/utils/bbcode-format": "/script/utils/bbcode-format.js",
-                "/script/utils/toaster": "/script/utils/toaster.js",
-                "/script/messages": "/script/messages.js",
-                "/script/events": "/script/events.js",
-                "/script/websocket": "/script/websocket.js",
-                "/script/canvas": "/script/canvas.js",
-                "/script/world": "/script/world.js",
-                "/script/fog": "/script/fog.js",
-                "/script/viewport": "/script/viewport.js",
-                "/script/chat": "/script/chat.js",
-                "/script/operations": "/script/operations.js",
-                "/script/room": "/script/room.js",
-                "/script/lobby": "/script/lobby.js",
-                "/script/dom": "/script/dom.js",
-                "/script/editor": "/script/editor.js",
-                "/script/main": "/script/main.js"
-            }
-        }
-    </script>
+    <script type="importmap">{
+  "imports": {
+    "/script/canvas": "/script/canvas.js",
+    "/script/chat": "/script/chat.js",
+    "/script/dom": "/script/dom.js",
+    "/script/editor": "/script/editor.js",
+    "/script/events": "/script/events.js",
+    "/script/fog": "/script/fog.js",
+    "/script/lobby": "/script/lobby.js",
+    "/script/main": "/script/main.js",
+    "/script/messages": "/script/messages.js",
+    "/script/operations": "/script/operations.js",
+    "/script/room": "/script/room.js",
+    "/script/viewport": "/script/viewport.js",
+    "/script/websocket": "/script/websocket.js",
+    "/script/world": "/script/world.js",
+    "/script/controls/keys": "/script/controls/keys.js",
+    "/script/controls/menu": "/script/controls/menu.js",
+    "/script/controls/mouse": "/script/controls/mouse.js",
+    "/script/mapgen/assets": "/script/mapgen/assets.js",
+    "/script/mapgen/colours": "/script/mapgen/colours.js",
+    "/script/mapgen/mapgen": "/script/mapgen/mapgen.js",
+    "/script/mapgen/perlin": "/script/mapgen/perlin.js",
+    "/script/types/map-objects": "/script/types/map-objects.js",
+    "/script/utils/bbcode-format": "/script/utils/bbcode-format.js",
+    "/script/utils/converters": "/script/utils/converters.js",
+    "/script/utils/headers": "/script/utils/headers.js",
+    "/script/utils/interpolation": "/script/utils/interpolation.js",
+    "/script/utils/point": "/script/utils/point.js",
+    "/script/utils/random": "/script/utils/random.js",
+    "/script/utils/toaster": "/script/utils/toaster.js"
+  }
+}</script>
     <script type="module">
         document.addEventListener('DOMContentLoaded', async (e) => {
             const pluginFrame = document.querySelector('#plugin-frame');
@@ -254,6 +253,7 @@
             <form>
                 <div class="input-box">
                     <input type="text" autocomplete="off" />
+                    <button type="button" class="visible">Hide</button>
                     <button type="submit" class="send">⌲</button>
                 </div>
             </form>

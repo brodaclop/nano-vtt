@@ -1,4 +1,3 @@
-
 window.addEventListener('message', ({ data }) => {
     const bodyStyle = document.querySelector('body').style;
     bodyStyle.height = `${data.height}px`;

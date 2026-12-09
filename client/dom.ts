@@ -15,6 +15,7 @@ export const UI = {
         box: document.querySelector('#chat .messages')! as HTMLElement,
         input: document.querySelector('#chat input')! as HTMLInputElement,
         form: document.querySelector('#chat form')! as HTMLFormElement,
+        visibleButton: document.querySelector('#chat .visible')! as HTMLButtonElement,
         sendButton: document.querySelector('#chat .send')! as HTMLButtonElement,
         typing: document.querySelector('#chat #typing')! as HTMLElement,
         userList: document.querySelector('#chat .participants .list')! as HTMLElement,

@@ -9,6 +9,7 @@ import { bbCodeFormat, tokenize } from "./utils/bbcode-format";
 
 const messages: Array<ChatMessage & { elem?: HTMLElement }> = [];
 const typing: Set<number> = new Set();
+let visible = true;
 
 UI.disableIfEmpty(UI.chat.sendButton, UI.chat.input);
 
@@ -16,18 +17,24 @@ UI.chat.input.addEventListener('input', () => {
     Send.typing(UI.chat.input.value ? 'start' : 'end', Room.me);
 });
 
-
 UI.chat.input.addEventListener('keydown', UI.stopEvent);
 
 UI.chat.form.addEventListener('submit', (event) => {
     const text = Interpolation.perform(UI.chat.input.value);
     const message = { id: random(), sender: Room.me, text };
     addChatMessage(message);
-    Send.chat(message);
+    if (visible) {
+        Send.chat(message);
+    }
     UI.chat.input.value = '';
     UI.chat.input.dispatchEvent(new Event('input'));
     event.preventDefault();
 });
+
+UI.chat.visibleButton.addEventListener('click', () => {
+    visible = !visible;
+    UI.chat.visibleButton.innerText = visible ? 'Hide' : 'Show';
+})
 
 
 const draw = () => {

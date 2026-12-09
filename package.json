@@ -5,10 +5,11 @@
   "main": "index.js",
   "scripts": {
     "deploy": "wrangler deploy",
+    "watch": "nodemon --exec \"npm run build && npm run build:client\" --watch 'src/**' --watch 'client/**' -e ts,json",
     "dev": "wrangler dev",
     "start": "wrangler dev",
     "cf-typegen": "wrangler types",
-    "build:client": "tsc --project tsconfig-client.json",
+    "build:client": "tsc --project tsconfig-client.json && node build/map-imports.js",
     "build": "tsc",
     "start:all": "npm run build:client && npm run build && npm start",
     "lint": "eslint 'src/**/*.ts'"
@@ -22,7 +23,7 @@
     "@types/express-ws": "^3.0.5",
     "@types/node": "^24.1.0",
     "eslint": "^9.32.0",
-    "nodemon": "^3.1.10",
+    "nodemon": "^3.1.14",
     "prettier": "^3.6.2",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.2",
