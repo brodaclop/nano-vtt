@@ -7,7 +7,7 @@ import { Send } from "./messages";
 import { Events } from "./events";
 import { bbCodeFormat, tokenize } from "./utils/bbcode-format";
 
-const messages: Array<ChatMessage & { elem?: HTMLElement }> = [];
+const messages: Array<ChatMessage & { elem?: HTMLElement, visible?: boolean }> = [];
 const typing: Set<number> = new Set();
 let visible = true;
 
@@ -21,7 +21,7 @@ UI.chat.input.addEventListener('keydown', UI.stopEvent);
 
 UI.chat.form.addEventListener('submit', (event) => {
     const text = Interpolation.perform(UI.chat.input.value);
-    const message = { id: random(), sender: Room.me, text };
+    const message = { id: random(), sender: Room.me, text, visible };
     addChatMessage(message);
     if (visible) {
         Send.chat(message);
@@ -55,7 +55,7 @@ const draw = () => {
             userSpan.innerText = (message.sender !== Room.me) ? Room.userName(message.sender) : '';
             bbCodeFormat(message.text, messageSpan);
             const color = message.sender & 7;
-            message.elem.className = (message.sender === Room.me) ? 'own' : `other c${color}`;
+            message.elem.className = (message.sender === Room.me) ? `own ${message.visible ? 'visible' : 'hidden'}` : `other c${color}`;
         }
     });
     const typers = typing.size < 3 ? [...typing].map(user => Room.userName(user)).join(', ') : 'Several people';

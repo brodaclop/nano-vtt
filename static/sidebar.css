@@ -95,6 +95,10 @@
     overflow-wrap: break-word;
 }
 
+#chat ul li.own.hidden {
+    background-color: lightgray;
+}
+
 #chat ul li span.sender {
     display: block;
     font-size: small;
